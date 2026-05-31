@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Token - Lotería</title>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Mundo Token - Lotería</h1>
+    <button id="connectBtn">Conectar Wallet</button>
+    
+    <div id="actions" style="display:none;">
+        <button onclick="aprobarTokens()">Aprobar Token</button>
+        <button onclick="comprarBoleto()">Comprar Boleto</button>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN
+        const TOKEN_ADDR = "0x6eb9a12ef01925469B3e9B785875854fDAb3Abcb"; // <--- PÓN AQUÍ LA DIRECCIÓN REAL
+        const LOTERIA_ADDR = "0x490B93724bF3a7D768db5Ce7982501880d147319";
+        
+        // ABI necesario para interactuar
+        const ABI_TOKEN = ["function approve(address spender, uint256 amount) external returns (bool)"];
+        const ABI_LOTERIA = ["function comprarBoleto(uint256 cantidad) external"];
+
+        // CONEXIÓN Y RED
+        document.getElementById('connectBtn').onclick = async () => {
+            if (!window.ethereum) return alert("Instala MetaMask");
+            
+            const provider = new ethers.BrowserProvider(window.ethereum);
+            await provider.send("eth_requestAccounts", []);
+            
+            const network = await provider.getNetwork();
+            if (network.chainId !== 137n) {
+                alert("Por favor, cambia tu red de MetaMask a Polygon Mainnet (ID 137).");
+            } else {
+                document.getElementById('actions').style.display = 'block';
+                alert("Wallet conectada a Polygon");
+            }
+        };
+
+        // APROBACIÓN
+        async function aprobarTokens() {
+            try {
+                const provider = new ethers.BrowserProvider(window.ethereum);
+                const signer = await provider.getSigner();
+                const contract = new ethers.Contract(TOKEN_ADDR, ABI_TOKEN, signer);
+                
+                const tx = await contract.approve(LOTERIA_ADDR, ethers.parseEther("1.0"));
+                await tx.wait();
+                alert("Tokens aprobados correctamente");
+            } catch (err) {
+                console.error(err);
+                alert("Error al aprobar: " + err.message);
+            }
+        }
+
+        // COMPRA
+        async function comprarBoleto() {
+            try {
+                const provider = new ethers.BrowserProvider(window.ethereum);
+                const signer = await provider.getSigner();
+                const contract = new ethers.Contract(LOTERIA_ADDR, ABI_LOTERIA, signer);
+                
+                const tx = await contract.comprarBoleto(1);
+                await tx.wait();
+                alert("¡Boleto comprado con éxito!");
+            } catch (err) {
+                console.error(err);
+                alert("Error al comprar: " + err.message);
+            }
+        }
+    </script>
+</body>
+</html>
