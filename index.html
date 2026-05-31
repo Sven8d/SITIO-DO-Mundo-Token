@@ -3,78 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Token - Lotería</title>
+    <title>Mundo Token - Trading Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
-    <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px; }
-        button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 10px; }
-    </style>
 </head>
-<body>
+<body class="bg-gray-950 text-gray-100 min-h-screen p-4 md:p-8">
 
-    <h1>Mundo Token - Lotería</h1>
-    <button id="connectBtn">Conectar Wallet</button>
-    
-    <div id="actions" style="display:none;">
-        <button onclick="aprobarTokens()">Aprobar Token</button>
-        <button onclick="comprarBoleto()">Comprar Boleto</button>
-    </div>
+    <header class="flex justify-between items-center mb-10 border-b border-gray-800 pb-6 max-w-5xl mx-auto">
+        <h1 class="text-2xl font-black tracking-tighter text-blue-500">MUNDO<span class="text-white">TOKEN</span></h1>
+        <button id="connectBtn" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold transition">Conectar Wallet</button>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <h2 class="text-xl font-bold mb-4 border-b border-gray-800 pb-2">Estado del Nodo (Real-Time)</h2>
+            <div id="infoPanel" class="space-y-4 text-sm text-gray-400">
+                <p>Conexión: <span id="connStatus" class="text-yellow-500">Esperando...</span></p>
+                <div class="p-4 bg-blue-950/30 rounded-lg border border-blue-900/50">
+                    <p class="text-blue-300 text-xs font-bold uppercase">Último evento detectado</p>
+                    <p id="liveEvent" class="text-white mt-1 italic">Ninguno aún...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <h2 class="text-xl font-bold mb-6">Ejecutar Orden</h2>
+            <div id="actions" class="hidden space-y-4">
+                <button id="approveBtn" onclick="aprobarTokens()" class="w-full bg-gray-800 hover:bg-gray-700 py-3 rounded-lg font-bold border border-gray-700 transition">Aprobar Tokens</button>
+                <button id="buyBtn" onclick="comprarBoleto()" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold shadow-[0_0_15px_rgba(37,99,235,0.3)] transition">Comprar Boleto</button>
+            </div>
+            <div id="status" class="mt-6 p-3 bg-gray-950 rounded border border-gray-800 text-xs text-gray-500 h-20 overflow-auto">
+                Conecta tu wallet para empezar.
+            </div>
+        </div>
+    </main>
 
     <script>
-        // CONFIGURACIÓN
-        const TOKEN_ADDR = "0x6eb9a12ef01925469B3e9B785875854fDAb3Abcb"; // <--- PÓN AQUÍ LA DIRECCIÓN REAL
+        const TOKEN_ADDR = "0x6eb9a12ef01925469B3e9B785875854fDAb3Abcb";
         const LOTERIA_ADDR = "0x490B93724bF3a7D768db5Ce7982501880d147319";
+        const ALCHEMY_URL = "https://polygon-mainnet.g.alchemy.com/v2/a5_aZM6Z5JgeW5Ua7_ugo";
         
-        // ABI necesario para interactuar
         const ABI_TOKEN = ["function approve(address spender, uint256 amount) external returns (bool)"];
-        const ABI_LOTERIA = ["function comprarBoleto(uint256 cantidad) external"];
+        const ABI_LOTERIA = ["function comprarBoleto(uint256 cantidad) external", "event BoletoComprado(address indexed comprador, uint256 cantidad)"];
 
-        // CONEXIÓN Y RED
+        const provider = new ethers.JsonRpcProvider(ALCHEMY_URL);
+
+        // UI Helpers
+        function updateStatus(msg) { document.getElementById('status').innerText = msg; }
+
         document.getElementById('connectBtn').onclick = async () => {
             if (!window.ethereum) return alert("Instala MetaMask");
+            const signerProvider = new ethers.BrowserProvider(window.ethereum);
+            await signerProvider.send("eth_requestAccounts", []);
             
-            const provider = new ethers.BrowserProvider(window.ethereum);
-            await provider.send("eth_requestAccounts", []);
+            document.getElementById('actions').classList.remove('hidden');
+            document.getElementById('connStatus').innerText = "Conectado a Polygon (Alchemy)";
+            document.getElementById('connStatus').className = "text-green-500";
             
-            const network = await provider.getNetwork();
-            if (network.chainId !== 137n) {
-                alert("Por favor, cambia tu red de MetaMask a Polygon Mainnet (ID 137).");
-            } else {
-                document.getElementById('actions').style.display = 'block';
-                alert("Wallet conectada a Polygon");
-            }
+            // Escuchar eventos en tiempo real
+            const loteriaContract = new ethers.Contract(LOTERIA_ADDR, ABI_LOTERIA, provider);
+            loteriaContract.on("BoletoComprado", (comprador, cantidad) => {
+                document.getElementById('liveEvent').innerText = `¡Boleto comprado por ${comprador.slice(0,6)}...!`;
+            });
         };
 
-        // APROBACIÓN
         async function aprobarTokens() {
             try {
-                const provider = new ethers.BrowserProvider(window.ethereum);
-                const signer = await provider.getSigner();
+                updateStatus("Aprobando... confirma en MetaMask.");
+                const signer = await (new ethers.BrowserProvider(window.ethereum)).getSigner();
                 const contract = new ethers.Contract(TOKEN_ADDR, ABI_TOKEN, signer);
-                
                 const tx = await contract.approve(LOTERIA_ADDR, ethers.parseEther("1.0"));
                 await tx.wait();
-                alert("Tokens aprobados correctamente");
-            } catch (err) {
-                console.error(err);
-                alert("Error al aprobar: " + err.message);
-            }
+                updateStatus("Tokens aprobados con éxito.");
+            } catch (e) { updateStatus("Error: " + e.message); }
         }
 
-        // COMPRA
         async function comprarBoleto() {
             try {
-                const provider = new ethers.BrowserProvider(window.ethereum);
-                const signer = await provider.getSigner();
+                updateStatus("Comprando boleto... confirma en MetaMask.");
+                const signer = await (new ethers.BrowserProvider(window.ethereum)).getSigner();
                 const contract = new ethers.Contract(LOTERIA_ADDR, ABI_LOTERIA, signer);
-                
                 const tx = await contract.comprarBoleto(1);
                 await tx.wait();
-                alert("¡Boleto comprado con éxito!");
-            } catch (err) {
-                console.error(err);
-                alert("Error al comprar: " + err.message);
-            }
+                updateStatus("¡Boleto comprado correctamente!");
+            } catch (e) { updateStatus("Error: " + e.message); }
         }
     </script>
 </body>
