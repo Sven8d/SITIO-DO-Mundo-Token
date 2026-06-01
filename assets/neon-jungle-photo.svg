@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">Jungla neon blockchain</title>
+  <desc id="desc">Escena tropical nocturna con luces neon y nodos blockchain.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="42%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="520" rx="38" fill="url(#sky)"/>
+  <circle cx="558" cy="126" r="78" fill="#67e8f9" opacity="0.2" filter="url(#softGlow)"/>
+  <path d="M0 388 C120 342 218 428 352 374 C504 312 604 336 720 284 V520 H0Z" fill="#031b2f"/>
+  <path d="M0 424 C132 390 238 454 370 416 C496 380 608 392 720 350 V520 H0Z" fill="url(#water)" opacity="0.58"/>
+  <g fill="#064e3b">
+    <path d="M80 376 C36 296 40 210 122 148 C176 236 158 318 80 376Z"/>
+    <path d="M182 384 C128 282 160 198 250 122 C292 242 272 328 182 384Z"/>
+    <path d="M612 352 C552 266 584 182 682 118 C706 230 688 306 612 352Z"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="4" fill="#e0f2fe" opacity="0.78" filter="url(#softGlow)">
+    <path d="M178 184 L300 132 L436 200 L556 134" fill="none"/>
+    <path d="M300 132 L330 286 L436 200" fill="none"/>
+    <circle cx="178" cy="184" r="9"/>
+    <circle cx="300" cy="132" r="9"/>
+    <circle cx="436" cy="200" r="9"/>
+    <circle cx="556" cy="134" r="9"/>
+    <circle cx="330" cy="286" r="9"/>
+  </g>
+  <g fill="#f0abfc" opacity="0.88">
+    <circle cx="92" cy="118" r="5"/>
+    <circle cx="254" cy="72" r="4"/>
+    <circle cx="638" cy="248" r="5"/>
+    <circle cx="492" cy="88" r="3"/>
+  </g>
+</svg>
