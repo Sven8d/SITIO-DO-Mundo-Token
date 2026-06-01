@@ -3,90 +3,272 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Token - Trading Dashboard</title>
+    <meta name="description" content="Panel oficial de Mundo Token para conectar wallet, aprobar tokens y participar en la loteria integrada en Polygon.">
+    <title>Mundo Token | Loteria Oficial</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen p-4 md:p-8">
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    </div>
 
-    <header class="flex justify-between items-center mb-10 border-b border-gray-800 pb-6 max-w-5xl mx-auto">
-        <h1 class="text-2xl font-black tracking-tighter text-blue-500">MUNDO<span class="text-white">TOKEN</span></h1>
-        <button id="connectBtn" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold transition">Conectar Wallet</button>
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 md:px-8">
+        <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 place-items-center rounded-2xl border border-blue-400/30 bg-blue-500/15 font-black text-blue-200 shadow-lg shadow-blue-950/40">
+                MT
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-blue-300">Mundo Token</p>
+                <h1 class="text-lg font-black tracking-tight text-white">Loteria integrada</h1>
+            </div>
+        </div>
+        <button id="connectBtn" class="rounded-full bg-blue-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400">
+            Conectar wallet
+        </button>
     </header>
 
-    <main class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
-            <h2 class="text-xl font-bold mb-4 border-b border-gray-800 pb-2">Estado del Nodo (Real-Time)</h2>
-            <div id="infoPanel" class="space-y-4 text-sm text-gray-400">
-                <p>Conexión: <span id="connStatus" class="text-yellow-500">Esperando...</span></p>
-                <div class="p-4 bg-blue-950/30 rounded-lg border border-blue-900/50">
-                    <p class="text-blue-300 text-xs font-bold uppercase">Último evento detectado</p>
-                    <p id="liveEvent" class="text-white mt-1 italic">Ninguno aún...</p>
+    <main class="mx-auto max-w-6xl px-5 pb-12 md:px-8">
+        <section class="grid gap-8 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
+            <div>
+                <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-sm font-semibold text-blue-100">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.8)]"></span>
+                    Operando en Polygon Mainnet
+                </div>
+                <h2 class="max-w-3xl text-4xl font-black tracking-tight text-white md:text-6xl">
+                    Sitio profesional para tu token y la loteria oficial.
+                </h2>
+                <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+                    Conecta tu wallet, aprueba el gasto de Mundo Token y compra boletos desde una experiencia clara, segura y enfocada en tus contratos reales.
+                </p>
+                <div class="mt-8 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                        <p class="text-2xl font-black text-white">1</p>
+                        <p class="mt-1 text-sm text-slate-300">Conecta MetaMask</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                        <p class="text-2xl font-black text-white">2</p>
+                        <p class="mt-1 text-sm text-slate-300">Aprueba el token</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                        <p class="text-2xl font-black text-white">3</p>
+                        <p class="mt-1 text-sm text-slate-300">Compra tu boleto</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
-            <h2 class="text-xl font-bold mb-6">Ejecutar Orden</h2>
-            <div id="actions" class="hidden space-y-4">
-                <button id="approveBtn" onclick="aprobarTokens()" class="w-full bg-gray-800 hover:bg-gray-700 py-3 rounded-lg font-bold border border-gray-700 transition">Aprobar Tokens</button>
-                <button id="buyBtn" onclick="comprarBoleto()" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold shadow-[0_0_15px_rgba(37,99,235,0.3)] transition">Comprar Boleto</button>
+            <aside class="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-blue-950/40 backdrop-blur">
+                <div class="rounded-3xl border border-blue-400/20 bg-slate-950/80 p-5">
+                    <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-300">Panel de participacion</p>
+                    <div class="mt-5 space-y-3">
+                        <button id="approveBtn" onclick="aprobarTokens()" disabled class="w-full rounded-2xl border border-white/10 bg-white/10 px-5 py-4 font-bold text-white transition hover:border-blue-300/40 hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500">
+                            Aprobar 1 Mundo Token
+                        </button>
+                        <button id="buyBtn" onclick="comprarBoleto()" disabled class="w-full rounded-2xl bg-blue-500 px-5 py-4 font-bold text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500 disabled:shadow-none">
+                            Comprar 1 boleto
+                        </button>
+                    </div>
+                    <div id="status" class="mt-5 min-h-24 rounded-2xl border border-white/10 bg-slate-900/80 p-4 text-sm leading-6 text-slate-300">
+                        Conecta tu wallet para empezar.
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="grid gap-6 lg:grid-cols-3">
+            <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:col-span-2">
+                <div class="flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-start md:justify-between">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-300">Contratos oficiales</p>
+                        <h2 class="mt-2 text-2xl font-black text-white">Direcciones verificables</h2>
+                    </div>
+                    <div class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200">
+                        Red Polygon
+                    </div>
+                </div>
+
+                <div class="mt-6 grid gap-4 md:grid-cols-2">
+                    <div class="rounded-2xl border border-blue-400/20 bg-blue-950/20 p-5">
+                        <p class="text-xs font-bold uppercase tracking-[0.25em] text-blue-200">Token</p>
+                        <h3 class="mt-2 text-xl font-bold text-white">Mundo Token</h3>
+                        <p id="tokenAddress" class="mt-4 break-all rounded-xl bg-slate-950/70 p-3 font-mono text-sm text-slate-200"></p>
+                        <button onclick="copyAddress('token')" class="mt-4 rounded-xl border border-blue-300/30 px-4 py-2 text-sm font-bold text-blue-100 transition hover:bg-blue-400/10">
+                            Copiar direccion
+                        </button>
+                    </div>
+                    <div class="rounded-2xl border border-cyan-400/20 bg-cyan-950/20 p-5">
+                        <p class="text-xs font-bold uppercase tracking-[0.25em] text-cyan-200">Contrato integrado</p>
+                        <h3 class="mt-2 text-xl font-bold text-white">Loteria</h3>
+                        <p id="lotteryAddress" class="mt-4 break-all rounded-xl bg-slate-950/70 p-3 font-mono text-sm text-slate-200"></p>
+                        <button onclick="copyAddress('lottery')" class="mt-4 rounded-xl border border-cyan-300/30 px-4 py-2 text-sm font-bold text-cyan-100 transition hover:bg-cyan-400/10">
+                            Copiar direccion
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+                <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-300">Estado en vivo</p>
+                <div class="mt-5 space-y-4 text-sm text-slate-300">
+                    <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-900/70 p-4">
+                        <span>Conexion</span>
+                        <span id="connStatus" class="font-bold text-amber-300">Esperando...</span>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Wallet</p>
+                        <p id="walletAddress" class="mt-2 break-all font-mono text-slate-200">No conectada</p>
+                    </div>
+                    <div class="rounded-2xl border border-blue-400/20 bg-blue-950/30 p-4">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">Ultimo evento</p>
+                        <p id="liveEvent" class="mt-2 text-white">Ninguno aun...</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="mt-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <h2 class="text-2xl font-black text-white">Transparencia para participantes</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+                <div class="rounded-2xl bg-slate-900/70 p-5">
+                    <p class="font-bold text-white">Sin direcciones ocultas</p>
+                    <p class="mt-2 text-sm leading-6 text-slate-300">El token y la loteria se muestran en pantalla para que cada usuario pueda verificar antes de firmar.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">
+                    <p class="font-bold text-white">Firma desde tu wallet</p>
+                    <p class="mt-2 text-sm leading-6 text-slate-300">Las acciones requieren confirmacion directa en MetaMask o wallet compatible.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/70 p-5">
+                    <p class="font-bold text-white">Eventos en tiempo real</p>
+                    <p class="mt-2 text-sm leading-6 text-slate-300">El panel escucha compras de boletos emitidas por el contrato de loteria.</p>
+                </div>
             </div>
-            <div id="status" class="mt-6 p-3 bg-gray-950 rounded border border-gray-800 text-xs text-gray-500 h-20 overflow-auto">
-                Conecta tu wallet para empezar.
-            </div>
-        </div>
+        </section>
     </main>
 
     <script>
         const TOKEN_ADDR = "0x6eb9a12ef01925469B3e9B785875854fDAb3Abcb";
         const LOTERIA_ADDR = "0x490B93724bF3a7D768db5Ce7982501880d147319";
         const ALCHEMY_URL = "https://polygon-mainnet.g.alchemy.com/v2/a5_aZM6Z5JgeW5Ua7_ugo";
+        const POLYGON_CHAIN_ID = "0x89";
         
         const ABI_TOKEN = ["function approve(address spender, uint256 amount) external returns (bool)"];
         const ABI_LOTERIA = ["function comprarBoleto(uint256 cantidad) external", "event BoletoComprado(address indexed comprador, uint256 cantidad)"];
 
         const provider = new ethers.JsonRpcProvider(ALCHEMY_URL);
+        let browserProvider;
+        let lotteryListenerReady = false;
 
-        // UI Helpers
-        function updateStatus(msg) { document.getElementById('status').innerText = msg; }
+        document.getElementById('tokenAddress').innerText = TOKEN_ADDR;
+        document.getElementById('lotteryAddress').innerText = LOTERIA_ADDR;
 
-        document.getElementById('connectBtn').onclick = async () => {
-            if (!window.ethereum) return alert("Instala MetaMask");
-            const signerProvider = new ethers.BrowserProvider(window.ethereum);
-            await signerProvider.send("eth_requestAccounts", []);
-            
-            document.getElementById('actions').classList.remove('hidden');
-            document.getElementById('connStatus').innerText = "Conectado a Polygon (Alchemy)";
-            document.getElementById('connStatus').className = "text-green-500";
-            
-            // Escuchar eventos en tiempo real
+        function updateStatus(msg) {
+            document.getElementById('status').innerText = msg;
+        }
+
+        function setActionButtons(enabled) {
+            document.getElementById('approveBtn').disabled = !enabled;
+            document.getElementById('buyBtn').disabled = !enabled;
+        }
+
+        function formatAddress(address) {
+            return `${address.slice(0, 6)}...${address.slice(-4)}`;
+        }
+
+        function getErrorMessage(error) {
+            return error?.reason || error?.shortMessage || error?.message || "Operacion rechazada o fallida.";
+        }
+
+        async function ensurePolygonNetwork() {
+            try {
+                await window.ethereum.request({
+                    method: "wallet_switchEthereumChain",
+                    params: [{ chainId: POLYGON_CHAIN_ID }],
+                });
+            } catch (error) {
+                if (error.code !== 4902) throw error;
+                await window.ethereum.request({
+                    method: "wallet_addEthereumChain",
+                    params: [{
+                        chainId: POLYGON_CHAIN_ID,
+                        chainName: "Polygon Mainnet",
+                        nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
+                        rpcUrls: ["https://polygon-rpc.com"],
+                        blockExplorerUrls: ["https://polygonscan.com"],
+                    }],
+                });
+            }
+        }
+
+        function startLotteryListener() {
+            if (lotteryListenerReady) return;
+            lotteryListenerReady = true;
+
             const loteriaContract = new ethers.Contract(LOTERIA_ADDR, ABI_LOTERIA, provider);
             loteriaContract.on("BoletoComprado", (comprador, cantidad) => {
-                document.getElementById('liveEvent').innerText = `¡Boleto comprado por ${comprador.slice(0,6)}...!`;
+                document.getElementById('liveEvent').innerText = `Boleto comprado por ${formatAddress(comprador)} | Cantidad: ${cantidad.toString()}`;
             });
+        }
+
+        async function copyAddress(type) {
+            const address = type === "token" ? TOKEN_ADDR : LOTERIA_ADDR;
+            await navigator.clipboard.writeText(address);
+            updateStatus(`Direccion copiada: ${formatAddress(address)}`);
+        }
+
+        document.getElementById('connectBtn').onclick = async () => {
+            try {
+                if (!window.ethereum) {
+                    updateStatus("Instala MetaMask o una wallet compatible para continuar.");
+                    return;
+                }
+
+                document.getElementById('connectBtn').disabled = true;
+                updateStatus("Conectando wallet y verificando red Polygon...");
+                await ensurePolygonNetwork();
+
+                browserProvider = new ethers.BrowserProvider(window.ethereum);
+                const accounts = await browserProvider.send("eth_requestAccounts", []);
+
+                document.getElementById('walletAddress').innerText = accounts[0];
+                document.getElementById('connStatus').innerText = "Conectado";
+                document.getElementById('connStatus').className = "font-bold text-emerald-300";
+                document.getElementById('connectBtn').innerText = formatAddress(accounts[0]);
+                setActionButtons(true);
+                startLotteryListener();
+                updateStatus("Wallet conectada. Puedes aprobar tokens y comprar tu boleto.");
+            } catch (error) {
+                document.getElementById('connectBtn').disabled = false;
+                updateStatus("Error de conexion: " + getErrorMessage(error));
+            }
         };
 
         async function aprobarTokens() {
             try {
                 updateStatus("Aprobando... confirma en MetaMask.");
-                const signer = await (new ethers.BrowserProvider(window.ethereum)).getSigner();
+                const signer = await browserProvider.getSigner();
                 const contract = new ethers.Contract(TOKEN_ADDR, ABI_TOKEN, signer);
                 const tx = await contract.approve(LOTERIA_ADDR, ethers.parseEther("1.0"));
+                updateStatus("Transaccion enviada. Esperando confirmacion...");
                 await tx.wait();
-                updateStatus("Tokens aprobados con éxito.");
-            } catch (e) { updateStatus("Error: " + e.message); }
+                updateStatus("Tokens aprobados con exito. Ya puedes comprar tu boleto.");
+            } catch (error) {
+                updateStatus("Error al aprobar: " + getErrorMessage(error));
+            }
         }
 
         async function comprarBoleto() {
             try {
                 updateStatus("Comprando boleto... confirma en MetaMask.");
-                const signer = await (new ethers.BrowserProvider(window.ethereum)).getSigner();
+                const signer = await browserProvider.getSigner();
                 const contract = new ethers.Contract(LOTERIA_ADDR, ABI_LOTERIA, signer);
                 const tx = await contract.comprarBoleto(1);
+                updateStatus("Compra enviada. Esperando confirmacion en Polygon...");
                 await tx.wait();
-                updateStatus("¡Boleto comprado correctamente!");
-            } catch (e) { updateStatus("Error: " + e.message); }
+                updateStatus("Boleto comprado correctamente.");
+            } catch (error) {
+                updateStatus("Error al comprar boleto: " + getErrorMessage(error));
+            }
         }
     </script>
 </body>
