@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">Orquidea cyber tropical</title>
+  <desc id="desc">Flor exotica iluminada por circuitos y energia cripto.</desc>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#2563eb" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="48%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="bloom">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="520" rx="38" fill="url(#halo)"/>
+  <g opacity="0.45" stroke="#38bdf8" stroke-width="3">
+    <path d="M78 430 H226 V342 H346 V242 H528 V118" fill="none"/>
+    <path d="M642 414 H520 V334 H404 V248 H246 V138" fill="none"/>
+    <circle cx="226" cy="342" r="7" fill="#67e8f9"/>
+    <circle cx="346" cy="242" r="7" fill="#67e8f9"/>
+    <circle cx="520" cy="334" r="7" fill="#c084fc"/>
+    <circle cx="246" cy="138" r="7" fill="#c084fc"/>
+  </g>
+  <g transform="translate(360 260)" filter="url(#bloom)">
+    <path d="M0 -30 C-88 -150 -10 -206 0 -72 C10 -206 88 -150 0 -30Z" fill="url(#petal)"/>
+    <path d="M-24 -8 C-174 -66 -152 38 -38 38 C-168 106 -82 174 -8 48Z" fill="url(#petal)" opacity="0.9"/>
+    <path d="M24 -8 C174 -66 152 38 38 38 C168 106 82 174 8 48Z" fill="url(#petal)" opacity="0.9"/>
+    <circle cx="0" cy="18" r="46" fill="#0f172a" opacity="0.78"/>
+    <circle cx="0" cy="18" r="24" fill="#fde68a"/>
+    <path d="M-10 10 H10 V28 H-10Z" fill="#020617" opacity="0.72"/>
+  </g>
+  <g fill="#bbf7d0" opacity="0.85">
+    <path d="M138 472 C204 390 264 382 328 420 C246 482 190 500 138 472Z"/>
+    <path d="M584 458 C520 384 454 382 392 420 C474 482 528 494 584 458Z"/>
+  </g>
+</svg>

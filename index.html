@@ -3,40 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Token - Trading Dashboard</title>
+    <title>Mundo Token - Experiencia Exotica</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/exotic-token.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+    <style>
+        @keyframes auroraFlow {
+            0%, 100% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate3d(10%, 8%, 0) scale(1.16); opacity: 0.85; }
+        }
+
+        @keyframes tokenFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
+            50% { transform: translateY(-18px) rotate(2deg) scale(1.03); }
+        }
+
+        @keyframes ringOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes exoticPulse {
+            0%, 100% { box-shadow: 0 0 26px rgba(34, 211, 238, 0.2), 0 0 64px rgba(168, 85, 247, 0.16); }
+            50% { box-shadow: 0 0 42px rgba(45, 212, 191, 0.42), 0 0 96px rgba(236, 72, 153, 0.24); }
+        }
+
+        @keyframes photoDrift {
+            0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+            50% { transform: translateY(-10px) rotate(0.7deg); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-140%) skewX(-18deg); }
+            100% { transform: translateX(160%) skewX(-18deg); }
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.22), transparent 32rem),
+                radial-gradient(circle at 86% 18%, rgba(217, 70, 239, 0.2), transparent 30rem),
+                #020617;
+        }
+
+        .aurora-blob {
+            animation: auroraFlow 9s ease-in-out infinite;
+            background: conic-gradient(from 180deg, rgba(45, 212, 191, 0.12), rgba(59, 130, 246, 0.22), rgba(217, 70, 239, 0.18), rgba(45, 212, 191, 0.12));
+            filter: blur(30px);
+        }
+
+        .token-float { animation: tokenFloat 4.8s ease-in-out infinite; }
+        .exotic-card { animation: exoticPulse 3.8s ease-in-out infinite; }
+        .photo-drift { animation: photoDrift 5.5s ease-in-out infinite; }
+        .photo-drift-delayed { animation-delay: -2.6s; }
+
+        .orbit-ring::before,
+        .orbit-ring::after {
+            border: 1px solid rgba(125, 211, 252, 0.48);
+            border-radius: 9999px;
+            content: "";
+            inset: 8%;
+            position: absolute;
+        }
+
+        .orbit-ring::before { animation: ringOrbit 14s linear infinite; border-style: dashed; }
+        .orbit-ring::after { animation: ringOrbit 20s linear infinite reverse; inset: 16%; border-color: rgba(244, 114, 182, 0.42); }
+
+        .shimmer-surface {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .shimmer-surface::after {
+            animation: shimmer 3.8s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            content: "";
+            height: 160%;
+            left: 0;
+            position: absolute;
+            top: -30%;
+            width: 45%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen p-4 md:p-8">
+<body class="min-h-screen overflow-x-hidden bg-gray-950 text-gray-100">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="aurora-blob absolute left-[-12rem] top-[-8rem] h-[34rem] w-[34rem] rounded-full"></div>
+        <div class="aurora-blob absolute bottom-[-12rem] right-[-10rem] h-[38rem] w-[38rem] rounded-full [animation-delay:-4s]"></div>
+    </div>
 
-    <header class="flex justify-between items-center mb-10 border-b border-gray-800 pb-6 max-w-5xl mx-auto">
-        <h1 class="text-2xl font-black tracking-tighter text-blue-500">MUNDO<span class="text-white">TOKEN</span></h1>
-        <button id="connectBtn" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold transition">Conectar Wallet</button>
-    </header>
+    <div class="mx-auto max-w-6xl px-4 py-6 md:px-8">
+        <header class="mb-10 flex items-center justify-between border-b border-cyan-400/20 pb-6">
+            <a href="#" class="group flex items-center gap-3" aria-label="Mundo Token">
+                <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl border border-cyan-300/30 bg-cyan-400/10 shadow-[0_0_28px_rgba(34,211,238,0.22)]">
+                    <img src="./assets/exotic-token.svg" alt="" class="h-14 w-14 object-cover transition duration-500 group-hover:scale-110">
+                </span>
+                <span class="text-2xl font-black tracking-tighter text-cyan-300">MUNDO<span class="text-white">TOKEN</span></span>
+            </a>
+            <button id="connectBtn" class="rounded-full border border-cyan-300/40 bg-cyan-400/10 px-5 py-2 text-sm font-bold text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)] transition hover:-translate-y-0.5 hover:bg-cyan-400/20 md:px-6">Conectar Wallet</button>
+        </header>
 
-    <main class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
-            <h2 class="text-xl font-bold mb-4 border-b border-gray-800 pb-2">Estado del Nodo (Real-Time)</h2>
-            <div id="infoPanel" class="space-y-4 text-sm text-gray-400">
-                <p>Conexión: <span id="connStatus" class="text-yellow-500">Esperando...</span></p>
-                <div class="p-4 bg-blue-950/30 rounded-lg border border-blue-900/50">
-                    <p class="text-blue-300 text-xs font-bold uppercase">Último evento detectado</p>
-                    <p id="liveEvent" class="text-white mt-1 italic">Ninguno aún...</p>
+        <section class="grid items-center gap-10 pb-12 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+                <p class="mb-4 inline-flex rounded-full border border-fuchsia-300/30 bg-fuchsia-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.28em] text-fuchsia-100">Token exotico en Polygon</p>
+                <h1 class="max-w-3xl text-5xl font-black leading-tight tracking-tight text-white md:text-7xl">
+                    Una web cripto con energia tropical, neon y movimiento.
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+                    Compra boletos, mira eventos en tiempo real y explora una identidad visual mas viva para Mundo Token.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#operar" class="shimmer-surface rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 px-6 py-3 font-black text-white shadow-[0_0_36px_rgba(59,130,246,0.36)] transition hover:-translate-y-1">Entrar al ritual token</a>
+                    <a href="#galeria" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 font-bold text-slate-200 transition hover:-translate-y-1 hover:bg-white/10">Ver fotos</a>
                 </div>
             </div>
-        </div>
 
-        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
-            <h2 class="text-xl font-bold mb-6">Ejecutar Orden</h2>
-            <div id="actions" class="hidden space-y-4">
-                <button id="approveBtn" onclick="aprobarTokens()" class="w-full bg-gray-800 hover:bg-gray-700 py-3 rounded-lg font-bold border border-gray-700 transition">Aprobar Tokens</button>
-                <button id="buyBtn" onclick="comprarBoleto()" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold shadow-[0_0_15px_rgba(37,99,235,0.3)] transition">Comprar Boleto</button>
+            <div class="exotic-card relative mx-auto w-full max-w-[34rem] rounded-[2rem] border border-cyan-300/25 bg-slate-950/70 p-4 backdrop-blur">
+                <div class="orbit-ring pointer-events-none absolute inset-0"></div>
+                <img src="./assets/exotic-token.svg" alt="Imagen exotica del token Mundo Token con luces neon y hojas tropicales" class="token-float relative z-10 w-full rounded-[1.5rem] object-cover">
+                <div class="absolute -bottom-5 left-8 right-8 z-20 rounded-2xl border border-white/10 bg-slate-950/85 p-4 text-center text-sm text-cyan-100 shadow-2xl backdrop-blur">
+                    Animacion exotica activa: aura, orbita y token flotante.
+                </div>
             </div>
-            <div id="status" class="mt-6 p-3 bg-gray-950 rounded border border-gray-800 text-xs text-gray-500 h-20 overflow-auto">
-                Conecta tu wallet para empezar.
+        </section>
+
+        <section id="galeria" class="mb-10">
+            <div class="mb-5 flex items-end justify-between gap-4">
+                <div>
+                    <p class="text-xs font-black uppercase tracking-[0.25em] text-cyan-300">Fotos visuales</p>
+                    <h2 class="mt-2 text-3xl font-black text-white">Galeria tropical del ecosistema</h2>
+                </div>
+                <p class="hidden max-w-sm text-right text-sm text-slate-400 md:block">Escenas creadas para dar profundidad, color y narrativa exotica al token.</p>
             </div>
-        </div>
-    </main>
+            <div class="grid gap-5 md:grid-cols-3">
+                <article class="photo-drift overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-3 backdrop-blur">
+                    <img src="./assets/neon-jungle-photo.svg" alt="Foto conceptual de jungla neon conectada por nodos blockchain" class="h-56 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 px-2 text-lg font-bold text-white">Jungla blockchain</h3>
+                    <p class="px-2 pb-3 text-sm text-slate-400">Nodos vivos, energia tropical y brillo de red.</p>
+                </article>
+                <article class="photo-drift photo-drift-delayed overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-3 backdrop-blur">
+                    <img src="./assets/orchid-cyber-photo.svg" alt="Foto conceptual de orquidea cyber con energia cripto" class="h-56 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 px-2 text-lg font-bold text-white">Orquidea cyber</h3>
+                    <p class="px-2 pb-3 text-sm text-slate-400">Flor exotica con circuitos y pulso digital.</p>
+                </article>
+                <article class="photo-drift overflow-hidden rounded-3xl border border-cyan-300/20 bg-cyan-400/10 p-3 backdrop-blur [animation-delay:-1.2s]">
+                    <img src="./assets/exotic-token.svg" alt="Foto del token exotico de Mundo Token" class="h-56 w-full rounded-2xl object-cover">
+                    <h3 class="mt-4 px-2 text-lg font-bold text-white">Token ritual</h3>
+                    <p class="px-2 pb-3 text-sm text-slate-300">Moneda central con aura azul, fucsia y hojas.</p>
+                </article>
+            </div>
+        </section>
+
+        <main id="operar" class="grid grid-cols-1 gap-8 pb-10 md:grid-cols-2">
+            <div class="rounded-3xl border border-white/10 bg-slate-950/70 p-6 shadow-2xl backdrop-blur">
+                <h2 class="mb-4 border-b border-cyan-400/20 pb-3 text-xl font-bold">Estado del Nodo (Real-Time)</h2>
+                <div id="infoPanel" class="space-y-4 text-sm text-slate-400">
+                    <p>Conexión: <span id="connStatus" class="text-yellow-300">Esperando...</span></p>
+                    <div class="rounded-2xl border border-cyan-400/25 bg-cyan-950/30 p-4">
+                        <p class="text-xs font-bold uppercase text-cyan-200">Ultimo evento detectado</p>
+                        <p id="liveEvent" class="mt-1 italic text-white">Ninguno aun...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-slate-950/70 p-6 shadow-2xl backdrop-blur">
+                <h2 class="mb-6 text-xl font-bold">Ejecutar Orden</h2>
+                <div id="actions" class="hidden space-y-4">
+                    <button id="approveBtn" onclick="aprobarTokens()" class="w-full rounded-2xl border border-white/10 bg-white/10 py-3 font-bold transition hover:-translate-y-0.5 hover:bg-white/15">Aprobar Tokens</button>
+                    <button id="buyBtn" onclick="comprarBoleto()" class="shimmer-surface w-full rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-fuchsia-600 py-3 font-black shadow-[0_0_28px_rgba(37,99,235,0.36)] transition hover:-translate-y-0.5">Comprar Boleto</button>
+                </div>
+                <div id="status" class="mt-6 h-24 overflow-auto rounded-2xl border border-white/10 bg-black/30 p-4 text-xs text-slate-400">
+                    Conecta tu wallet para empezar.
+                </div>
+            </div>
+        </main>
+    </div>
 
     <script>
         const TOKEN_ADDR = "0x6eb9a12ef01925469B3e9B785875854fDAb3Abcb";

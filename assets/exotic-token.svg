@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Token exotico Mundo Token</title>
+  <desc id="desc">Moneda digital con hojas tropicales, luces neon y particulas blockchain.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.8"/>
+      <stop offset="45%" stop-color="#312e81" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="18%" y1="18%" x2="84%" y2="86%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="38%" stop-color="#22d3ee"/>
+      <stop offset="70%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.65 0 0 0 0 1 0 0 0 0.95 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="640" rx="44" fill="url(#bg)"/>
+  <g opacity="0.6" stroke="#38bdf8" stroke-width="2">
+    <path d="M96 464 C220 372 282 514 410 420 S650 246 836 350" fill="none"/>
+    <path d="M124 202 C252 270 298 126 428 210 S682 398 844 212" fill="none"/>
+    <circle cx="186" cy="246" r="6" fill="#38bdf8"/>
+    <circle cx="374" cy="420" r="5" fill="#a78bfa"/>
+    <circle cx="622" cy="312" r="7" fill="#67e8f9"/>
+    <circle cx="766" cy="240" r="5" fill="#f0abfc"/>
+  </g>
+  <g transform="translate(118 88)" opacity="0.82">
+    <path d="M110 36 C18 64 2 162 20 264 C116 226 164 140 110 36Z" fill="url(#leaf)"/>
+    <path d="M62 96 C88 138 98 184 92 238" fill="none" stroke="#bbf7d0" stroke-width="7" stroke-linecap="round"/>
+    <path d="M652 18 C748 54 772 158 742 260 C636 216 594 124 652 18Z" fill="url(#leaf)"/>
+    <path d="M704 84 C674 134 666 178 676 238" fill="none" stroke="#bbf7d0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="480" cy="320" r="152" fill="#0f172a" stroke="#38bdf8" stroke-width="8"/>
+    <circle cx="480" cy="320" r="124" fill="url(#coin)" opacity="0.95"/>
+    <circle cx="480" cy="320" r="92" fill="#020617" opacity="0.38"/>
+    <path d="M410 298 C432 246 528 238 552 298 C576 360 520 402 480 402 C438 402 384 360 410 298Z" fill="#020617" opacity="0.7"/>
+    <path d="M437 324 H523 M480 280 V368" stroke="#e0f2fe" stroke-width="18" stroke-linecap="round"/>
+    <path d="M400 440 C458 470 522 470 580 440" fill="none" stroke="#f0abfc" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="#fef3c7">
+    <circle cx="250" cy="158" r="4"/>
+    <circle cx="702" cy="478" r="5"/>
+    <circle cx="782" cy="406" r="3"/>
+    <circle cx="326" cy="512" r="3"/>
+    <circle cx="622" cy="126" r="4"/>
+  </g>
+</svg>
